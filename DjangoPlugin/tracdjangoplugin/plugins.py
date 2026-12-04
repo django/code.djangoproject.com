@@ -365,7 +365,11 @@ class TicketChangeValidator(Component):
         if stage == previous_stage:
             return []
 
-        if stage == "Accepted" and ticket["reporter"] == username:
+        if (
+            stage == "Accepted"
+            and previous_stage == "Unreviewed"
+            and ticket["reporter"] == username
+        ):
             return [
                 (
                     "stage",
