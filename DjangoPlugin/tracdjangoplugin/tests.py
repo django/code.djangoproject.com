@@ -479,6 +479,11 @@ class TicketChangeValidatorTestCase(SimpleTestCase):
         ticket["stage"] = "Accepted"
         self.assertEqual(self.validator.validate_ticket(self.request, ticket), [])
 
+    def test_reporter_can_downgrade_own_ticket_from_ready_for_checkin(self):
+        ticket = self.make_ticket(reporter="alice", stage="Ready for checkin")
+        ticket["stage"] = "Accepted"
+        self.assertEqual(self.validator.validate_ticket(self.request, ticket), [])
+
     def test_owner_cannot_mark_ticket_ready_for_checkin(self):
         for new_owner in ("alice", "", "bob"):
             with self.subTest(new_owner=new_owner):
