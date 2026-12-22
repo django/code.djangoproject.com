@@ -1,4 +1,4 @@
-# pull official base image
+# Trac 1.6 lists Python versions through 3.11 (see README.rst).
 FROM python:3.11-slim-trixie
 
 # set work directory

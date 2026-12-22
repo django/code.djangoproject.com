@@ -16,6 +16,15 @@ that can help:
   ``sassc scss/trachacks.scss trac-env/htdocs/css/trachacks.css -s compressed``
   to compile it to CSS.
 
+Trac compatibility
+------------------
+
+* Python: the Docker image uses Python 3.11, the newest Python version listed
+  in the `Trac 1.6 release metadata <https://pypi.org/project/Trac/1.6/>`_.
+  Recheck this when updating the pinned Trac release.
+* PostgreSQL: Trac 1.6's database backend imports ``psycopg2.extensions``.
+  Installing Psycopg 3 in place of psycopg2 does not provide that module.
+
 Using Docker
 ------------
 
