@@ -450,3 +450,12 @@ div[role="main"]{
     }
   }
 }
+
+@media (max-width: 767px) {
+  [role="banner"] [role="navigation"] {
+    max-height: 0;
+    overflow: hidden;
+
+    &.active { max-height: 580px; }
+  }
+}
