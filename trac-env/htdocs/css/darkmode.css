@@ -2513,76 +2513,155 @@ html[data-theme="dark"] {
 /* ==========================================================================
    Ticket & Comment Draft Preview Box (.ticketdraft) - Dark & Auto Mode Only
    ========================================================================== */
-html[data-theme="dark"] {
-  .ticketdraft,
-  div.ticketdraft,
-  #ticketchange.ticketdraft,
-  #ticket.ticketdraft {
-    background-color: #161b22 !important;
-    background-image: none !important; /* Removes bright white DRAFT watermark tiles */
-    border: 1px solid var(--hairline-color, #2b3a32) !important;
-    color: var(--body-fg, #c1cad2) !important;
-
-    p,
-    li,
-    div,
-    span {
-      color: var(--body-fg, #c1cad2);
-    }
-
-    /* Fix light blockquote box inside comment preview */
-    blockquote {
-      background-color: #1e252e !important;
-      border-left: 3px solid var(--primary, #44b78b) !important;
-      color: var(--body-fg, #c1cad2) !important;
-
-      p {
-        color: var(--body-fg, #c1cad2) !important;
-      }
-    }
-
-    h3.change {
-      background-color: #1e252e !important;
-      border-bottom: 1px solid #2b3a32 !important;
-      color: #c1cad2 !important;
-    }
-  }
+/* ==========================================================================
+   Ticket & Comment Draft Preview Box (.ticketdraft) - Dark Mode
+   ========================================================================== */
+html[data-theme="dark"] .ticketdraft,
+html[data-theme="dark"] div.ticketdraft,
+html[data-theme="dark"] #ticketchange.ticketdraft,
+html[data-theme="dark"] #ticket.ticketdraft {
+  background-color: #161b22 !important;
+  background-image: none !important;
+  border: 1px solid var(--hairline-color, #2b3a32) !important;
+  color: var(--body-fg, #c1cad2) !important;
 }
 
+html[data-theme="dark"] .ticketdraft p,
+html[data-theme="dark"] .ticketdraft li,
+html[data-theme="dark"] .ticketdraft div,
+html[data-theme="dark"] .ticketdraft span,
+html[data-theme="dark"] #ticketchange.ticketdraft p,
+html[data-theme="dark"] #ticketchange.ticketdraft li,
+html[data-theme="dark"] #ticketchange.ticketdraft div,
+html[data-theme="dark"] #ticketchange.ticketdraft span,
+html[data-theme="dark"] #ticket.ticketdraft p,
+html[data-theme="dark"] #ticket.ticketdraft li,
+html[data-theme="dark"] #ticket.ticketdraft div,
+html[data-theme="dark"] #ticket.ticketdraft span {
+  color: var(--body-fg, #c1cad2);
+}
+
+html[data-theme="dark"] .ticketdraft h3.change,
+html[data-theme="dark"] #ticketchange.ticketdraft h3.change,
+html[data-theme="dark"] #ticket.ticketdraft h3.change {
+  background-color: #1e252e !important;
+  border-bottom: 1px solid #2b3a32 !important;
+  color: #c1cad2 !important;
+}
+
+/* Quoted text (blockquote) everywhere in dark mode */
+html[data-theme="dark"] blockquote,
+html[data-theme="dark"] .description blockquote,
+html[data-theme="dark"] .comment blockquote,
+html[data-theme="dark"] .ticketdraft blockquote {
+  background-color: #1e252e !important;
+  border-left: 3px solid var(--primary, #44b78b) !important;
+  color: var(--body-fg, #c1cad2) !important;
+}
+
+html[data-theme="dark"] blockquote p,
+html[data-theme="dark"] .description blockquote p,
+html[data-theme="dark"] .comment blockquote p,
+html[data-theme="dark"] .ticketdraft blockquote p {
+  color: var(--body-fg, #c1cad2) !important;
+}
+
+/* Unified git diff readability */
+html[data-theme="dark"] table.trac-diff.inline tr.add td,
+html[data-theme="dark"] table.trac-diff.inline tr.add th,
+html[data-theme="dark"] table.trac-diff td.add,
+html[data-theme="dark"] table.trac-diff.inline td.r {
+  background-color: #12261e !important;
+  color: #aff5b4 !important;
+}
+
+html[data-theme="dark"] table.trac-diff.inline tr.del td,
+html[data-theme="dark"] table.trac-diff.inline tr.del th,
+html[data-theme="dark"] table.trac-diff td.del,
+html[data-theme="dark"] table.trac-diff.inline td.l {
+  background-color: #2d1619 !important;
+  color: #ffdcd7 !important;
+}
+
+html[data-theme="dark"] table.trac-diff.inline td.unmod,
+html[data-theme="dark"] table.trac-diff.inline tr.unmod td {
+  background-color: #161b22 !important;
+  color: var(--body-fg, #c1cad2) !important;
+}
+
+/* ==========================================================================
+   Ticket & Comment Draft Preview Box (.ticketdraft) - System Auto Mode
+   ========================================================================== */
 @media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] {
-    .ticketdraft,
-    div.ticketdraft,
-    #ticketchange.ticketdraft,
-    #ticket.ticketdraft {
-      background-color: #161b22 !important;
-      background-image: none !important;
-      border: 1px solid var(--hairline-color, #2b3a32) !important;
-      color: var(--body-fg, #c1cad2) !important;
+  html[data-theme="auto"] .ticketdraft,
+  html[data-theme="auto"] div.ticketdraft,
+  html[data-theme="auto"] #ticketchange.ticketdraft,
+  html[data-theme="auto"] #ticket.ticketdraft {
+    background-color: #161b22 !important;
+    background-image: none !important;
+    border: 1px solid var(--hairline-color, #2b3a32) !important;
+    color: var(--body-fg, #c1cad2) !important;
+  }
 
-      p,
-      li,
-      div,
-      span {
-        color: var(--body-fg, #c1cad2);
-      }
+  html[data-theme="auto"] .ticketdraft p,
+  html[data-theme="auto"] .ticketdraft li,
+  html[data-theme="auto"] .ticketdraft div,
+  html[data-theme="auto"] .ticketdraft span,
+  html[data-theme="auto"] #ticketchange.ticketdraft p,
+  html[data-theme="auto"] #ticketchange.ticketdraft li,
+  html[data-theme="auto"] #ticketchange.ticketdraft div,
+  html[data-theme="auto"] #ticketchange.ticketdraft span,
+  html[data-theme="auto"] #ticket.ticketdraft p,
+  html[data-theme="auto"] #ticket.ticketdraft li,
+  html[data-theme="auto"] #ticket.ticketdraft div,
+  html[data-theme="auto"] #ticket.ticketdraft span {
+    color: var(--body-fg, #c1cad2);
+  }
 
-      blockquote {
-        background-color: #1e252e !important;
-        border-left: 3px solid var(--primary, #44b78b) !important;
-        color: var(--body-fg, #c1cad2) !important;
+  html[data-theme="auto"] .ticketdraft h3.change,
+  html[data-theme="auto"] #ticketchange.ticketdraft h3.change,
+  html[data-theme="auto"] #ticket.ticketdraft h3.change {
+    background-color: #1e252e !important;
+    border-bottom: 1px solid #2b3a32 !important;
+    color: #c1cad2 !important;
+  }
 
-        p {
-          color: var(--body-fg, #c1cad2) !important;
-        }
-      }
+  html[data-theme="auto"] blockquote,
+  html[data-theme="auto"] .description blockquote,
+  html[data-theme="auto"] .comment blockquote,
+  html[data-theme="auto"] .ticketdraft blockquote {
+    background-color: #1e252e !important;
+    border-left: 3px solid var(--primary, #44b78b) !important;
+    color: var(--body-fg, #c1cad2) !important;
+  }
 
-      h3.change {
-        background-color: #1e252e !important;
-        border-bottom: 1px solid #2b3a32 !important;
-        color: #c1cad2 !important;
-      }
-    }
+  html[data-theme="auto"] blockquote p,
+  html[data-theme="auto"] .description blockquote p,
+  html[data-theme="auto"] .comment blockquote p,
+  html[data-theme="auto"] .ticketdraft blockquote p {
+    color: var(--body-fg, #c1cad2) !important;
+  }
+
+  html[data-theme="auto"] table.trac-diff.inline tr.add td,
+  html[data-theme="auto"] table.trac-diff.inline tr.add th,
+  html[data-theme="auto"] table.trac-diff td.add,
+  html[data-theme="auto"] table.trac-diff.inline td.r {
+    background-color: #12261e !important;
+    color: #aff5b4 !important;
+  }
+
+  html[data-theme="auto"] table.trac-diff.inline tr.del td,
+  html[data-theme="auto"] table.trac-diff.inline tr.del th,
+  html[data-theme="auto"] table.trac-diff td.del,
+  html[data-theme="auto"] table.trac-diff.inline td.l {
+    background-color: #2d1619 !important;
+    color: #ffdcd7 !important;
+  }
+
+  html[data-theme="auto"] table.trac-diff.inline td.unmod,
+  html[data-theme="auto"] table.trac-diff.inline tr.unmod td {
+    background-color: #161b22 !important;
+    color: var(--body-fg, #c1cad2) !important;
   }
 }
 /* 1. Ticket confirmation banner link ("The ticket #2 has been created...") */
